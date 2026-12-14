@@ -20,9 +20,12 @@ namespace Regex_Патрушева
     /// </summary>
     public partial class MainWindow : Window
     {
+        public List<Classes.Passport> Passports = new List<Classes.Passport>();
+        public static MainWindow init;
         public MainWindow()
         {
             InitializeComponent();
+            init = this;
         }
 
         private void Delete(object sender, RoutedEventArgs e)
