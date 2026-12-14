@@ -23,5 +23,10 @@ namespace Regex_Патрушева.Windows
         {
             InitializeComponent();
         }
+
+        private void AddPassport(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
