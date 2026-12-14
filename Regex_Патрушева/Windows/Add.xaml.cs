@@ -61,21 +61,63 @@ namespace Regex_Патрушева.Windows
                 return;
             }
 
+            // Кем выдан
+            if (string.IsNullOrEmpty(Issued.Text) || !Classes.Common.CheckRegex.Match(@"^[а-яА-ЯёЁa-zA-Z0-9\s\-\.\,]+$", Issued.Text))
+            {
+                MessageBox.Show("Неправильно указано, кем выдан паспорт");
+                return;
+            }
+
+            // дата
+            if (string.IsNullOrEmpty(DateOfIssued.Text) || !Classes.Common.CheckRegex.Match(@"^\d{2}\.\d{2}\.\d{4}$", DateOfIssued.Text))
+            {
+                MessageBox.Show("Неправильно указана дата выдачи (формат ДД.ММ.ГГГГ)");
+                return;
+            }
+
+            // код подразделения
+            if (string.IsNullOrEmpty(DepartmentCode.Text) || !Classes.Common.CheckRegex.Match(@"^\d{3}-\d{3}$", DepartmentCode.Text))
+            {
+                MessageBox.Show("Неправильно указан код подразделения (формат XXX-XXX)");
+                return;
+            }
+
+            // серия номер
+            if (string.IsNullOrEmpty(SeriesAndNumber.Text) || !Classes.Common.CheckRegex.Match(@"^\d{4}\s\d{6}$", SeriesAndNumber.Text))
+            {
+                MessageBox.Show("Неправильно указаны серия и номер (формат 0000 000000)");
+                return;
+            }
+
+            // дата рождения
+            if (string.IsNullOrEmpty(DateOfBirth.Text) || !Classes.Common.CheckRegex.Match(@"^\d{2}\.\d{2}\.\d{4}$", DateOfBirth.Text))
+            {
+                MessageBox.Show("Неправильно указана дата рождения (формат ДД.ММ.ГГГГ)");
+                return;
+            }
+
+            //место рождения
+            if (string.IsNullOrEmpty(PlaceOfbirth.Text) || !Classes.Common.CheckRegex.Match(@"^[а-яА-ЯёЁa-zA-Z0-9\s\-\.\,]+$", PlaceOfbirth.Text))
+            {
+                MessageBox.Show("Неправильно указано место рождения");
+                return;
+            }
+
             if (EditPassports == null)
             {
                 EditPassports = new Classes.Passport();
                 MainWindow.init.Passports.Add(EditPassports);
             }
 
-            Name.Text = EditPassports.Name;
-            FirstName.Text = EditPassports.FirstName;
-            lastName.Text = EditPassports.LastName;
-            Issued.Text = EditPassports.Issued;
-            DateOfIssued.Text = EditPassports.DateOfIssued;
-            DepartmentCode.Text = EditPassports.DepartmentCode;
-            SeriesAndNumber.Text = EditPassports.SeriesAndNumber;
-            DateOfBirth.Text = EditPassports.DateOfBirth;
-            PlaceOfbirth.Text = EditPassports.PlaceOfBirth;
+            EditPassports.Name = Name.Text;
+            EditPassports.FirstName = FirstName.Text;
+            EditPassports.LastName = lastName.Text;
+            EditPassports.Issued = Issued.Text;
+            EditPassports.DateOfIssued = DateOfIssued.Text;
+            EditPassports.DepartmentCode = DepartmentCode.Text;
+            EditPassports.SeriesAndNumber = SeriesAndNumber.Text;
+            EditPassports.DateOfBirth = DateOfBirth.Text;
+            EditPassports.PlaceOfBirth = PlaceOfbirth.Text;
 
             MainWindow.init.LoadPassport();
             this.Close();

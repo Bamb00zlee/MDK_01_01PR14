@@ -59,5 +59,20 @@ namespace Regex_Патрушева
             foreach (Classes.Passport passport in Passports)
                 lv_passport.Items.Add(passport);
         }
+
+        private void for_serch(object sender, TextChangedEventArgs e)
+        {
+            string serch = SearchBox.Text.Trim().ToLower();
+
+            lv_passport.Items.Clear();
+
+            foreach (Classes.Passport passport in Passports)
+            {
+                string fio = $"{passport.Name} {passport.FirstName} {passport.LastName}".ToLower();
+
+                if (string.IsNullOrEmpty(serch) || fio.Contains(serch))
+                    lv_passport.Items.Add(passport);
+            }
+        }
     }
 }
