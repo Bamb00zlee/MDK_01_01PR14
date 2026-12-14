@@ -8,15 +8,24 @@
         Title="Паспортный стол" Height="450" Width="800"  MinHeight="450" MinWidth="800">
     <Grid>
         <TextBox
-    x:Name="SearchBox"
-    Height="23"
-    Margin="10,10,10,0"
-    VerticalAlignment="Top"
-    TextChanged="for_serch"
-    ToolTip="Поиск по ФИО"/>
+            x:Name="SearchBox"
+            Height="23"
+            Margin="10,10,10,0"
+            VerticalAlignment="Top"
+            TextChanged="for_serch"/>
         <ListView x:Name="lv_passport" Margin="10,38,10,50">
             <ListView.View>
                 <GridView>
+                    <GridViewColumn Header="Фото" Width="80">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding ImagePath}"
+                                       Width="50"
+                                       Height="70"
+                                       Stretch="Uniform"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
                     <GridViewColumn Header="Имя" Width="100" DisplayMemberBinding="{Binding Name}"/>
                     <GridViewColumn Header="Фамилия" Width="100" DisplayMemberBinding="{Binding FirstName}"/>
                     <GridViewColumn Header="Отчество" Width="100" DisplayMemberBinding="{Binding LastName}"/>
@@ -29,10 +38,10 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <Button 
-            Click="Add" 
-            Content="Добавить" 
-            HorizontalAlignment="Right" 
+        <Button
+            Click="Add"
+            Content="Добавить"
+            HorizontalAlignment="Right"
             Margin="0,0,10,10"
             VerticalAlignment="Bottom"
             Width="75"

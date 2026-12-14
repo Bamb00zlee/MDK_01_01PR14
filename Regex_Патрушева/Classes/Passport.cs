@@ -17,5 +17,6 @@ namespace Regex_Патрушева.Classes
         public string SeriesAndNumber { get; set; }
         public string DateOfBirth { get; set; }
         public string PlaceOfBirth { get; set; }
+        public string ImagePath { get; set; }
     }
 }

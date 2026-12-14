@@ -122,5 +122,6 @@ namespace Regex_Патрушева.Windows
             MainWindow.init.LoadPassport();
             this.Close();
         }
+
     }
 }
