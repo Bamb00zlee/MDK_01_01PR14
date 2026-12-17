@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -118,10 +119,23 @@ namespace Regex_Патрушева.Windows
             EditPassports.SeriesAndNumber = SeriesAndNumber.Text;
             EditPassports.DateOfBirth = DateOfBirth.Text;
             EditPassports.PlaceOfBirth = PlaceOfbirth.Text;
+            EditPassports.ImagePath = imagePath;
 
             MainWindow.init.LoadPassport();
             this.Close();
         }
 
+        private string imagePath = "";
+        private void sekect_Foto(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Filter = "Изображения (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
+
+            if (dialog.ShowDialog() == true)
+            {
+                imagePath = dialog.FileName;
+                MessageBox.Show("Фото добавлено!");
+            }
+        }
     }
 }

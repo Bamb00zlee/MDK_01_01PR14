@@ -125,5 +125,13 @@
             Width="75"
             VerticalAlignment="Bottom"
             Height="25"/>
+        <Button 
+            Content="фото"
+            Click="sekect_Foto"
+            HorizontalAlignment="Right"
+            Margin="0,0,90,10"
+            Width="75"
+            VerticalAlignment="Bottom"
+            Height="25"/>
     </Grid>
 </Window>
